@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HC Jewellers — Brand Voice Guide</title>
+  <meta name="description" content="HC Jewellers Brand Voice Guide · Volume 1 · Confidential">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    const { useState } = React;
+
+
+// HC Jewellers Official Brand Palette (from Brand Book)
+const C = {
+  darkGreen: "#002E2C",
+  bronze: "#9D7154",
+  bronzeLight: "#B8926F",
+  darkCream: "#C4B9A4",
+  cream: "#FBF7F4",
+  maroon: "#62181D",
+  greenLight: "#003D3A",
+  greenDark: "#001F1E",
+  textMuted: "#8A8070",
+};
+
+const sansFont = "'Jost', 'Gill Sans', Helvetica, sans-serif";
+const serifFont = "'Cormorant Garamond', Georgia, 'Times New Roman', serif";
+
+const brandData = {
+  essence: {
+    subtitle: "THE SOUL OF HC JEWELLERS IN THREE WORDS",
+    words: ["Legacy", "Warmth", "Mastery"],
+    description:
+      "HC Jewellers speaks with the quiet confidence of a luxury maison and the genuine warmth of a family that has welcomed generations through its doors. We are not simply selling jewellery — we are custodians of a craft passed down through five generations, and trusted companions in life's most meaningful moments.",
+  },
+  positioning: {
+    line: "Where five generations of mastery meet the warmth of family.",
+    elaboration:
+      "Think LVMH's prestige and authority — but replace the corporate distance with the embrace of the Nanda family. Our voice never talks down. It invites in.",
+  },
+  pillars: [
+    {
+      icon: "◆",
+      name: "Prestige Without Pretension",
+      description:
+        "We carry the authority of a heritage luxury house — 40 years in Vancouver, five generations of artisans from Sialkot and Jalandhar. But we wear that authority lightly. Our expertise elevates, never intimidates.",
+      doExamples: [
+        "Each Jadau piece in our collection carries centuries of artisan tradition, handcrafted using techniques passed down through our family.",
+        "Our master jewellers source every diamond personally, ensuring each stone meets the standard the Nanda family has upheld since 1985.",
+        "We don't simply sell gold — we shape it with the same hands and care that our family has for five generations.",
+        "A piece from HC Jewellers isn't purchased. It's inherited before it's even worn.",
+      ],
+      dontExamples: [
+        "We are the premier luxury jewellery destination in Vancouver.",
+        "Our exclusive collections are designed for the most discerning clientele.",
+        "Experience world-class jewellery at competitive prices!",
+        "Nobody beats our quality and craftsmanship in the Lower Mainland.",
+      ],
+    },
+    {
+      icon: "♥",
+      name: "Family at the Centre",
+      description:
+        "The Nanda family is not a backstory — it is the living, breathing heart of every interaction. When we speak, we speak as a family welcoming you into our home. Every customer is a guest at our table.",
+      doExamples: [
+        "When you walk through our doors, Seema and Rajni will greet you the way they've welcomed families for decades — with chai, patience, and genuine care.",
+        "Our father Bicky arrived in Canada with $15 and a lifetime of craft. Forty years later, we're still here, still making jewellery by hand, still treating every client like family.",
+        "We remember your daughter's wedding, your mother's favourite bangle style, and the necklace you've been dreaming about since last Diwali.",
+        "At our atelier, no one rushes you. Seema aunty will bring you chai while you take your time. That's how we've always done things.",
+      ],
+      dontExamples: [
+        "Our customer service team is available to assist you.",
+        "We pride ourselves on our client satisfaction metrics.",
+        "Contact our sales representatives for inquiries.",
+        "Book a session with our jewellery consultants today.",
+      ],
+    },
+    {
+      icon: "✦",
+      name: "Cultural Authority",
+      description:
+        "We don't just sell South Asian jewellery — we are living inheritors of these traditions. Jadau, Kundan, Meenakari, Polki — we speak about these art forms with the intimacy of someone who grew up watching their grandmother wear them.",
+      doExamples: [
+        "Kundan setting is more than a technique — it's a conversation between gold and stone that our artisans have been perfecting for five generations.",
+        "Your bridal set should honour your family's traditions while telling your own story. Let us help you find that balance.",
+        "In our family, we say that Polki diamonds carry the light of the earth itself — uncut, unpolished, and utterly honest in their beauty.",
+        "Meenakari is the art of painting with fire. Each colour is baked into the gold at a different temperature. Our artisans know those temperatures by feel.",
+      ],
+      dontExamples: [
+        "We offer a wide range of ethnic jewellery options.",
+        "Browse our Indian-inspired collection.",
+        "Check out our exotic designs from the East.",
+        "We carry traditional-style jewellery for all occasions.",
+      ],
+    },
+    {
+      icon: "◈",
+      name: "Quiet Confidence",
+      description:
+        "Like the finest luxury houses, we let our craft speak. We don't shout about quality — we demonstrate it. We don't claim to be the best — we let our customers say it for us. Our voice is assured, never anxious.",
+      doExamples: [
+        "22 karats. Handcrafted. Heirloom-worthy. This is the standard the Nanda family has kept for four decades.",
+        "We don't rush the process. The right piece finds you when you're ready.",
+        "Our clients don't need us to tell them about our quality. Their mothers and grandmothers already have.",
+        "Some things speak for themselves. A Nanda family creation is one of them.",
+      ],
+      dontExamples: [
+        "BIGGEST SALE EVER! Don't miss out!!!",
+        "We guarantee the lowest prices in Vancouver!",
+        "Hurry — limited stock available! Act now!",
+        "Why pay more? We offer the best value guaranteed.",
+      ],
+    },
+  ],
+  spectrum: {
+    pairs: [
+      { left: "Luxurious", right: "Accessible", position: 35 },
+      { left: "Traditional", right: "Contemporary", position: 40 },
+      { left: "Authoritative", right: "Conversational", position: 55 },
+      { left: "Formal", right: "Intimate", position: 65 },
+      { left: "Reserved", right: "Expressive", position: 45 },
+    ],
+  },
+  vocabulary: {
+    use: [
+      { word: "Crafted", context: "Never 'made' — everything is crafted with intention" },
+      { word: "Heritage", context: "Speaks to legacy without feeling dusty" },
+      { word: "Artisan", context: "Elevates the maker; positions craft as art" },
+      { word: "Atelier", context: "Our workshop is an atelier, not a factory" },
+      { word: "Curated", context: "Our collection is chosen with care, not mass-produced" },
+      { word: "Heirloom", context: "Every piece is made to be passed down" },
+      { word: "Bespoke", context: "Custom work deserves a word that matches its value" },
+      { word: "Welcome", context: "Our default verb for every customer interaction" },
+      { word: "Journey", context: "Buying jewellery is a journey, not a transaction" },
+      { word: "Generations", context: "Connects our family story to the customer's" },
+    ],
+    avoid: [
+      { word: "Cheap / Affordable", reason: "Use 'exceptional value' or 'accessible luxury'" },
+      { word: "Deal / Discount", reason: "Use 'exclusive offering' or 'special collection'" },
+      { word: "Customers", reason: "Use 'clients,' 'guests,' or 'families'" },
+      { word: "Products", reason: "Use 'pieces,' 'creations,' or 'collections'" },
+      { word: "Shop / Store", reason: "Use 'atelier,' 'boutique,' or 'maison'" },
+      { word: "Buy / Purchase", reason: "Use 'discover,' 'choose,' or 'take home'" },
+      { word: "Trendy", reason: "Use 'contemporary' or 'modern' — trends fade, style endures" },
+      { word: "Ethnic", reason: "Use 'traditional,' 'South Asian,' or name the specific style" },
+    ],
+  },
+  channels: [
+    {
+      name: "Instagram",
+      tone: "Warm luxury. Aspirational but inviting.",
+      guidelines: [
+        "Captions read like a personal note from the family, not a brand announcement",
+        "Lead with story or emotion, end with a soft invitation — never a hard sell",
+        "Use first person plural ('we,' 'our family') — the Nanda family is always speaking",
+        "Hashtags: mix luxury (#finejewellery #heirloomjewellery) with cultural (#southasianbride #kundanjewellery #punjabimarket)",
+      ],
+      examples: [
+        "Five generations ago, our great-grandfather shaped his first gold bangle in Jalandhar. Today, we shape yours — with the same hands, the same care, the same love.\n\nBook a consultation and let us be part of your story.",
+        "She wanted something that felt like her grandmother's but looked like her own. So Nilesh sat with her for two hours, sketching until her eyes lit up.\n\nThat's how our bespoke process works. It starts with you.",
+        "This Kundan set took our artisans 47 hours to complete. Every stone placed by hand. Every detail a conversation between tradition and intention.\n\nSome things are worth the wait.",
+      ],
+    },
+    {
+      name: "TikTok",
+      tone: "Behind-the-curtain intimacy. Relatable luxury.",
+      guidelines: [
+        "Show the human side — Seema's laugh, Nilesh's focus while designing, the family debating over chai",
+        "Speak directly to camera as a family member, not a brand",
+        "It's okay to be playful here — luxury doesn't mean humourless",
+        "Educate casually: 'Let me show you why Kundan is different from everything else...'",
+      ],
+      examples: [
+        "POV: You walk into a jewellery store where the aunties remember your name, your wedding date, and exactly which bangles you tried on last time. That's HC Jewellers.",
+        "My dad came to Canada with $15 in his pocket. Now I'm the 5th generation running our family's jewellery atelier. Let me show you what 40 years of craft looks like...",
+        "Things that feel illegal at HC Jewellers: Seema aunty's chai while you browse. No one rushing you. Being told 'beta, that's not the right piece for you' because we'd rather lose a sale than let you leave with something wrong.",
+      ],
+    },
+    {
+      name: "Website",
+      tone: "Refined authority. Elegant and informative.",
+      guidelines: [
+        "The most polished expression of the voice — think luxury maison editorial",
+        "Heritage story front and centre on About page",
+        "Product descriptions should evoke emotion and craftsmanship, not just specifications",
+        "Blog content positions the Nanda family as trusted experts and cultural authorities",
+      ],
+      examples: [
+        "Every diamond that enters our atelier is personally evaluated by the Nanda family — a tradition of uncompromising quality that began in the workshops of Jalandhar and continues today in Vancouver's Punjabi Market.",
+        "Our designs are crafted to capture the beauty and prestige of the occasion, becoming a lasting legacy passed from our family to yours.",
+        "In every artistic expression throughout time, love is the greatest emotion of all. There is no better symbolism of affection than jewellery. These wearable expressions join us on a romantic journey through history.",
+      ],
+    },
+    {
+      name: "Email",
+      tone: "A letter from the family. Personal, warm, exclusive.",
+      guidelines: [
+        "Open emails as if writing to a friend: 'We've been thinking about you...'",
+        "Share insider knowledge — gold market insights, new arrivals before they hit the floor",
+        "Sign off with a family member's name, not 'The HC Jewellers Team'",
+        "Subject lines: intriguing and warm, never clickbait",
+      ],
+      examples: [
+        "Subject: A piece we crafted with you in mind\n\nDear [Name],\n\nThis week, Nilesh finished a Kundan set that stopped us all in our tracks. Before it reaches the boutique floor, we wanted you to see it first.\n\nWith warmth,\nThe Nanda Family",
+        "Subject: Gold is moving — here's what our family thinks\n\nDear [Name],\n\nGold crossed $2,800 this week. As a family that has worked with gold for five generations, here's what we're telling our own relatives...\n\nWarmly,\nGulzar Nanda",
+        "Subject: Something is coming to Surrey\n\nDear [Name],\n\nFor 40 years, the Nanda family has called the Punjabi Market home. Now, we're growing — and we wanted you to be the first to know.\n\nMore soon,\nMimi & The Nanda Family",
+      ],
+    },
+    {
+      name: "Google Ads",
+      tone: "Concise authority. Trust signals in few words.",
+      guidelines: [
+        "Lead with heritage and trust: '40 Years of Craftsmanship'",
+        "Use specific proof points: '5th Generation Artisans,' '4.6★ Google Rating'",
+        "Engagement ring ads: warm expertise, not pressure",
+        "Always include 'Family-Owned Since 1985' — it's your strongest differentiator",
+      ],
+      examples: [
+        "Custom Diamond Engagement Rings | HC Jewellers\nFifth-generation artisans. Personally sourced diamonds.\nBook a private consultation with the Nanda family.\nVancouver & Surrey.",
+        "South Asian Bridal Jewellery | HC Jewellers\nJadau. Kundan. Polki. 22kt Gold.\n40 years of craftsmanship. Family-owned since 1985.\nVisit our Punjabi Market atelier.",
+        "22kt Gold Jewellery Vancouver | HC Jewellers\nHandcrafted by 5th-generation artisans.\n4.6★ rated. Trusted by families for 40 years.\nBook a consultation today.",
+      ],
+    },
+  ],
+  golden: [
+    "Would the Nanda family say this at their own dinner table? If not, rewrite it.",
+    "Does it sound like it could come from any jewellery brand? If yes, make it ours.",
+    "Are we inviting or announcing? Always invite.",
+    "Could a luxury magazine publish this? It should feel that elevated.",
+    "Does it honour the tradition behind the craft? Never reduce our art to a 'product.'",
+  ],
+  aiPrompts: {
+    intro: "AI tools like ChatGPT and Claude can help generate content faster — but they default to generic, corporate language that will kill the HC Jewellers voice. The key is giving the AI very specific instructions so the output sounds like us, not like every other brand.",
+    principles: [
+      "Always paste the brand voice description into your prompt before asking for content",
+      "Ask the AI to write as a specific family member, not as 'a brand'",
+      "Request 'no marketing jargon' — AI defaults to corporate speak",
+      "Always edit the output — AI gets you 70% there, your family's instinct finishes the rest",
+      "If it sounds like any jewellery brand could have written it, the prompt wasn't specific enough",
+      "Never publish AI content without a family member reading it aloud — if it doesn't sound like something Seema or Gulzar would actually say, rewrite it",
+    ],
+    prompts: [
+      {
+        title: "Instagram Caption — Product Feature",
+        prompt: `You are writing an Instagram caption for HC Jewellers, a fifth-generation family-owned Indian fine jewellery house in Vancouver's Punjabi Market, established in 1985 by the Nanda family.
+
+Voice rules:
+- Write in first person plural as the Nanda family ("we," "our family")
+- Tone: LVMH-level prestige delivered with genuine family warmth
+- Never use words like "stunning," "exquisite," "shop now," or "limited time"
+- Lead with a story, emotion, or craft detail — never a sales pitch
+- End with a soft invitation, never a hard call-to-action
+- Primary emotion: the reader should feel they'd be treated like family here
+
+Write a caption for [DESCRIBE THE PIECE OR MOMENT]. Keep it under 150 words. No emojis except one at the very end if appropriate.`,
+      },
+      {
+        title: "Instagram Caption — Heritage / Behind-the-Scenes",
+        prompt: `You are writing for HC Jewellers' Instagram. We are a fifth-generation Nanda family jewellery house in Vancouver's Punjabi Market (est. 1985). Our roots trace to Sialkot and Jalandhar.
+
+Write a caption about [DESCRIBE: a throwback photo, a craft process, a family moment in the atelier].
+
+Rules:
+- Speak as the family — warm, intimate, never corporate
+- Reference specific family members where natural (Seema, Rajni, Gulzar, Mimi, Nilesh, Bicky, Sudha)
+- Make the reader feel the history and the humanity behind the craft
+- No generic luxury language — be specific and personal
+- Under 120 words. One line break before the final invitation.`,
+      },
+      {
+        title: "TikTok Script / Hook",
+        prompt: `Write a TikTok script for HC Jewellers — a 5th-generation family jewellery house in Vancouver's Punjabi Market.
+
+The video is about [DESCRIBE TOPIC].
+
+Rules:
+- Hook must grab in the first 2 seconds — use a POV, a surprising fact, or a relatable "you know when..." moment
+- Speak as a real family member talking to camera, not a brand
+- Casual and warm but still elegant — think "your coolest auntie explains fine jewellery"
+- Include at least one specific detail about craft, heritage, or the family
+- Keep it under 60 seconds when read aloud
+- End with something memorable, not a generic CTA`,
+      },
+      {
+        title: "Product Description — Website",
+        prompt: `Write a product description for HC Jewellers' website (hcjewellers.com). We are a fifth-generation Nanda family jewellery house — our voice is LVMH-level prestige delivered with family warmth.
+
+The piece is: [DESCRIBE THE PIECE — type, materials, technique, inspiration].
+
+Rules:
+- Open with the emotion or story behind the piece, not the specs
+- Weave in the craftsmanship narrative — who made it, what technique, how long
+- Use words like "crafted," "heirloom," "artisan," "bespoke" — never "product," "item," or "buy"
+- Close with how this piece connects the wearer to something larger — tradition, love, legacy
+- 80-120 words. Elegant, not flowery.`,
+      },
+      {
+        title: "Email Newsletter",
+        prompt: `Write an email for HC Jewellers' mailing list. We are a fifth-generation Nanda family jewellery house in Vancouver (est. 1985), expanding to Surrey.
+
+Topic: [DESCRIBE — new collection, gold market update, seasonal moment, event invitation].
+
+Rules:
+- Write as a personal letter from the Nanda family, not a marketing email
+- Open warmly — as if continuing a conversation, not starting a campaign
+- Share something genuine — insider knowledge, a family anecdote, a behind-the-scenes moment
+- Sign off with a specific family member's name (Gulzar, Mimi, Seema, or "The Nanda Family")
+- Subject line should be intriguing and warm — never clickbait or ALL CAPS
+- No "Dear Valued Customer." Use "Dear [Name]" or a warm greeting.
+- Under 200 words for the body.`,
+      },
+      {
+        title: "Google Ad Copy",
+        prompt: `Write Google Search ad copy for HC Jewellers — fifth-generation family-owned Indian fine jewellery, Vancouver & Surrey. Est. 1985.
+
+Campaign: [DESCRIBE — engagement rings, bridal jewellery, 22kt gold, Surrey opening].
+
+Rules:
+- Headline 1 (max 30 chars): Lead with the product/service
+- Headline 2 (max 30 chars): Heritage or trust signal
+- Headline 3 (max 30 chars): Invitation or differentiator
+- Description (max 90 chars): Combine warmth with authority
+- Always include one of: "Family-Owned Since 1985," "5th Generation Artisans," "4.6★ Google Rating"
+- Never use "cheap," "discount," "best price," or "deal"
+- Give me 3 variations.`,
+      },
+      {
+        title: "Blog Post / Article",
+        prompt: `Write a blog post for HC Jewellers' website (hcjewellers.com). We are fifth-generation Nanda family jewellers — our voice balances luxury maison authority with genuine family warmth.
+
+Topic: [DESCRIBE — gold investment guide, bridal jewellery guide, Kundan history, engagement ring tips, jewellery care].
+
+Rules:
+- Write as the Nanda family sharing expertise — not as a content marketer writing SEO filler
+- Open with a personal anecdote or family insight that connects to the topic
+- Include specific details only someone in the trade would know
+- Reference the family's experience naturally: "In our 40 years..." or "Our father Bicky always said..."
+- Educational and generous with knowledge — we build trust by giving, not gatekeeping
+- Close by inviting the reader to continue the conversation at our atelier
+- 500-800 words. Break into natural sections with subheadings.`,
+      },
+      {
+        title: "Review Response",
+        prompt: `Write a response to a Google review for HC Jewellers. We are a fifth-generation Nanda family jewellery house — warm, personal, never corporate.
+
+The review says: [PASTE THE REVIEW].
+
+Rules:
+- Thank them by first name if available
+- Reference something specific from their review — show we actually read it
+- If they mentioned a staff member (Seema, Rajni, Nilesh, Gulzar, Mimi, Sudha), pass along the compliment personally
+- Close with a warm invitation to visit again — "We look forward to welcoming you back"
+- Sign with a family member's name
+- For negative reviews: acknowledge with empathy, take responsibility where warranted, invite them to reach out directly. Never be defensive.
+- Keep it under 80 words.`,
+      },
+    ],
+    antiPatterns: [
+      { bad: "Discover our stunning collection of exquisite jewellery pieces!", fixed: "Each piece in our collection carries a story — some centuries old, some written just for you." },
+      { bad: "Don't miss our exclusive limited-time offer on diamond engagement rings!", fixed: "When you're ready to begin your search for the right ring, we're here. No rush. No pressure. Just five generations of expertise at your side." },
+      { bad: "HC Jewellers is proud to announce the grand opening of our new Surrey location!", fixed: "For 40 years, the Nanda family has called the Punjabi Market home. Now, we're bringing that same warmth — and the same chai — to Surrey." },
+      { bad: "Our team of experienced professionals is committed to providing exceptional customer service.", fixed: "Seema has been welcoming families through our doors for over two decades. She'll remember your name. She always does." },
+      { bad: "We leverage our extensive industry expertise to deliver premium quality products at competitive price points.", fixed: "Five generations of goldsmithing. One family's promise: every piece worthy of being passed down." },
+    ],
+  },
+};
+
+const BrandVoiceGuide = function BrandVoiceGuide() {
+  const [activeTab, setActiveTab] = useState("essence");
+  const [expandedPillar, setExpandedPillar] = useState(0);
+  const [activeChannel, setActiveChannel] = useState(0);
+  const [copiedIndex, setCopiedIndex] = useState(-1);
+
+  const tabs = [
+    { id: "essence", label: "Essence" },
+    { id: "pillars", label: "Voice Pillars" },
+    { id: "spectrum", label: "Tone Spectrum" },
+    { id: "vocabulary", label: "Vocabulary" },
+    { id: "channels", label: "By Channel" },
+    { id: "ai", label: "Using AI" },
+    { id: "rules", label: "Golden Rules" },
+  ];
+
+  const copyToClipboard = (text, index) => {
+    navigator.clipboard.writeText(text).then(() => {
+      setCopiedIndex(index);
+      setTimeout(() => setCopiedIndex(-1), 2000);
+    });
+  };
+
+  const Label = ({ children, color }) => (
+    <div style={{ fontFamily: sansFont, fontSize: 9, letterSpacing: 4, color: color || C.bronze, marginBottom: 14, fontWeight: 400 }}>{children}</div>
+  );
+
+  const Callout = ({ label, children }) => (
+    <div style={{ background: C.greenLight, border: `1px solid ${C.bronze}33`, borderLeft: `3px solid ${C.bronze}`, padding: "24px 32px", marginTop: 20, marginBottom: 20 }}>
+      {label && <Label>{label}</Label>}
+      {children}
+    </div>
+  );
+
+  // Ogee pattern
+  const patternBg = {
+    backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='72' viewBox='0 0 56 72'%3E%3Cpath d='M28 0C28 0 42 18 42 36S28 72 28 72C28 72 14 54 14 36S28 0 28 0Z' fill='none' stroke='%239D7154' stroke-width='0.4' opacity='0.07'/%3E%3C/svg%3E")`,
+    backgroundSize: "56px 72px",
+  };
+
+  return (
+    <div style={{ fontFamily: serifFont, background: C.darkGreen, color: C.cream, minHeight: "100vh", ...patternBg }}>
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap');
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: ${C.darkGreen}; }
+        ::-webkit-scrollbar-thumb { background: ${C.bronze}33; border-radius: 2px; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .section-enter { animation: fadeUp 0.4s ease forwards; }
+      `}</style>
+
+      {/* HEADER */}
+      <header style={{ borderBottom: `1px solid ${C.bronze}22`, padding: "24px 36px", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 16, background: `${C.greenDark}dd` }}>
+        <div>
+          <div style={{ fontFamily: sansFont, fontSize: 9, letterSpacing: 6, color: C.bronze, fontWeight: 400 }}>{"ESTD \xB7 1985"}</div>
+          <h1 style={{ fontSize: 26, fontWeight: 400, letterSpacing: 4, color: C.cream, marginTop: 2 }}>{"HC \xB7 JEWELLERS"}</h1>
+          <div style={{ fontFamily: sansFont, fontSize: 9, letterSpacing: 5, color: C.darkCream, marginTop: 1, fontWeight: 300 }}>{"FINE \xB7 INDIAN \xB7 JEWELLERY"}</div>
+        </div>
+        <div style={{ textAlign: "right" }}>
+          <div style={{ fontSize: 20, fontWeight: 400, color: C.cream, fontStyle: "italic" }}>Brand Voice Guide</div>
+          <div style={{ fontFamily: sansFont, fontSize: 10, color: C.textMuted, letterSpacing: 2, marginTop: 3, fontWeight: 300 }}>{"VOLUME 1 \xB7 MARCH 2026"}</div>
+        </div>
+      </header>
+
+      {/* NAV */}
+      <nav style={{ borderBottom: `1px solid ${C.bronze}15`, padding: "0 36px", display: "flex", overflowX: "auto", background: `${C.greenDark}66` }}>
+        {tabs.map((t) => (
+          <button key={t.id} onClick={() => setActiveTab(t.id)} style={{
+            fontFamily: sansFont, fontSize: 10, letterSpacing: 2.5, textTransform: "uppercase",
+            padding: "14px 20px", background: "none", border: "none",
+            borderBottom: activeTab === t.id ? `2px solid ${C.bronze}` : "2px solid transparent",
+            color: activeTab === t.id ? C.bronze : C.textMuted,
+            cursor: "pointer", transition: "all 0.3s", whiteSpace: "nowrap",
+            fontWeight: activeTab === t.id ? 500 : 300,
+          }}>{t.label}</button>
+        ))}
+      </nav>
+
+      {/* MAIN */}
+      <main className="section-enter" key={activeTab} style={{ padding: "44px 36px", maxWidth: 920, margin: "0 auto" }}>
+
+        {/* ─── ESSENCE ─── */}
+        {activeTab === "essence" && (<div>
+          <div style={{ textAlign: "center", marginBottom: 52 }}>
+            <Label>{brandData.essence.subtitle}</Label>
+            <div style={{ display: "flex", justifyContent: "center", gap: 36, marginBottom: 36, flexWrap: "wrap", marginTop: 20 }}>
+              {brandData.essence.words.map((w, i) => (
+                <div key={i} style={{ position: "relative" }}>
+                  <span style={{ fontSize: 42, fontWeight: 300, letterSpacing: 3, fontStyle: "italic" }}>{w}</span>
+                  {i < 2 && <span style={{ position: "absolute", right: -22, top: "50%", transform: "translateY(-50%)", color: C.bronze, fontSize: 7 }}>◆</span>}
+                </div>
+              ))}
+            </div>
+            <div style={{ width: 40, height: 1, background: C.bronze, margin: "0 auto 36px" }} />
+            <p style={{ fontFamily: sansFont, fontSize: 14, lineHeight: 2, color: C.darkCream, maxWidth: 640, margin: "0 auto", fontWeight: 300 }}>
+              {brandData.essence.description}
+            </p>
+          </div>
+
+          <Callout label="POSITIONING STATEMENT">
+            <p style={{ fontSize: 24, fontWeight: 300, lineHeight: 1.6, fontStyle: "italic", marginBottom: 16 }}>
+              {"\u201C"}{brandData.positioning.line}{"\u201D"}
+            </p>
+            <p style={{ fontFamily: sansFont, fontSize: 13, lineHeight: 1.8, color: C.textMuted, fontWeight: 300 }}>
+              {brandData.positioning.elaboration}
+            </p>
+          </Callout>
+
+          <div style={{ marginTop: 52 }}>
+            <Label>WHAT PEOPLE SHOULD FEEL — IN ORDER</Label>
+            {[
+              { n: "01", f: "This is a place where I'll be treated like family", w: "Primary" },
+              { n: "02", f: "They truly understand my culture and traditions", w: "Secondary" },
+              { n: "03", f: "I trust them completely", w: "Supporting" },
+              { n: "04", f: "Their craftsmanship is on another level", w: "Reinforcing" },
+            ].map((item, i) => (
+              <div key={i} style={{ display: "flex", alignItems: "baseline", gap: 18, padding: "14px 0", borderBottom: `1px solid ${C.bronze}15` }}>
+                <span style={{ fontFamily: sansFont, fontSize: 11, color: C.bronze, fontWeight: 500, minWidth: 24 }}>{item.n}</span>
+                <span style={{ fontSize: 18, fontWeight: 300, flex: 1, fontStyle: "italic" }}>{item.f}</span>
+                <span style={{ fontFamily: sansFont, fontSize: 9, letterSpacing: 3, color: i === 0 ? C.bronze : C.textMuted, fontWeight: 400 }}>{item.w.toUpperCase()}</span>
+              </div>
+            ))}
+          </div>
+        </div>)}
+
+        {/* ─── PILLARS ─── */}
+        {activeTab === "pillars" && (<div>
+          <p style={{ fontFamily: sansFont, fontSize: 14, color: C.darkCream, fontWeight: 300, marginBottom: 36, lineHeight: 1.9 }}>
+            Four pillars define how HC Jewellers communicates. Every piece of content should draw from at least one.
+          </p>
+          {brandData.pillars.map((p, i) => {
+            const open = expandedPillar === i;
+            return (
+              <div key={i} style={{ background: open ? C.greenLight : "transparent", border: `1px solid ${open ? C.bronze + "33" : C.bronze + "15"}`, marginBottom: 6, transition: "all 0.3s" }}>
+                <div onClick={() => setExpandedPillar(open ? -1 : i)} style={{ padding: "20px 24px", display: "flex", alignItems: "center", gap: 16, cursor: "pointer" }}>
+                  <span style={{ fontSize: 16, color: C.bronze }}>{p.icon}</span>
+                  <span style={{ fontSize: 19, fontWeight: 400, flex: 1 }}>{p.name}</span>
+                  <span style={{ fontFamily: sansFont, fontSize: 14, color: `${C.bronze}55`, transform: open ? "rotate(45deg)" : "none", transition: "transform 0.3s" }}>+</span>
+                </div>
+                {open && (
+                  <div style={{ padding: "0 24px 24px" }}>
+                    <p style={{ fontFamily: sansFont, fontSize: 13, lineHeight: 1.9, color: C.darkCream, marginBottom: 22, fontWeight: 300 }}>{p.description}</p>
+                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+                      <div>
+                        <Label color="#6B9E7E">{"\u2713"} DO SAY</Label>
+                        {p.doExamples.map((ex, j) => (
+                          <div key={j} style={{ background: "#6B9E7E0D", border: "1px solid #6B9E7E1A", padding: "12px 14px", marginBottom: 5, fontFamily: sansFont, fontSize: 12, lineHeight: 1.8, color: "#A8CBAE", fontWeight: 300 }}>{"\u201C"}{ex}{"\u201D"}</div>
+                        ))}
+                      </div>
+                      <div>
+                        <Label color={C.maroon}>{"\u2717"} DON'T SAY</Label>
+                        {p.dontExamples.map((ex, j) => (
+                          <div key={j} style={{ background: `${C.maroon}0D`, border: `1px solid ${C.maroon}26`, padding: "12px 14px", marginBottom: 5, fontFamily: sansFont, fontSize: 12, lineHeight: 1.8, color: "#C49A9C", fontWeight: 300, textDecoration: "line-through", textDecorationColor: `${C.maroon}55` }}>{"\u201C"}{ex}{"\u201D"}</div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>)}
+
+        {/* ─── SPECTRUM ─── */}
+        {activeTab === "spectrum" && (<div>
+          <p style={{ fontFamily: sansFont, fontSize: 14, color: C.darkCream, fontWeight: 300, marginBottom: 44, lineHeight: 1.9 }}>
+            HC Jewellers' voice lives on a spectrum — never fully at either extreme. The bronze marker shows where we sit.
+          </p>
+          {brandData.spectrum.pairs.map((p, i) => (
+            <div key={i} style={{ marginBottom: 38 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 10 }}>
+                <span style={{ fontFamily: sansFont, fontSize: 11, letterSpacing: 2, color: C.darkCream, fontWeight: 300 }}>{p.left}</span>
+                <span style={{ fontFamily: sansFont, fontSize: 11, letterSpacing: 2, color: C.darkCream, fontWeight: 300 }}>{p.right}</span>
+              </div>
+              <div style={{ position: "relative", height: 2, background: `${C.bronze}22` }}>
+                <div style={{ position: "absolute", left: 0, top: 0, height: "100%", width: `${p.position}%`, background: `linear-gradient(90deg, ${C.bronze}33, ${C.bronze})` }} />
+                <div style={{ position: "absolute", left: `${p.position}%`, top: "50%", transform: "translate(-50%, -50%)", width: 12, height: 12, borderRadius: "50%", background: C.bronze, border: `2px solid ${C.cream}`, boxShadow: `0 0 12px ${C.bronze}44` }} />
+              </div>
+            </div>
+          ))}
+          <Callout label="HOW TO READ THIS">
+            <p style={{ fontFamily: sansFont, fontSize: 13, lineHeight: 1.9, color: C.darkCream, fontWeight: 300 }}>
+              We lean luxurious but remain accessible — our language is elevated but never cold. We honour tradition while embracing contemporary design language. We speak with authority that feels conversational, formality that feels intimate, and reserve that allows for genuine expression. The voice of the Nanda family: commanding respect through warmth, not distance.
+            </p>
+          </Callout>
+        </div>)}
+
+        {/* ─── VOCABULARY ─── */}
+        {activeTab === "vocabulary" && (<div>
+          <p style={{ fontFamily: sansFont, fontSize: 14, color: C.darkCream, fontWeight: 300, marginBottom: 36, lineHeight: 1.9 }}>
+            The words we choose shape perception. These build the HC Jewellers world — and those that break it.
+          </p>
+          <Label color="#6B9E7E">WORDS WE EMBRACE</Label>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 5, marginBottom: 44 }}>
+            {brandData.vocabulary.use.map((item, i) => (
+              <div key={i} style={{ background: C.greenLight, padding: "12px 16px", borderLeft: `2px solid ${C.bronze}` }}>
+                <div style={{ fontSize: 17, fontWeight: 400, fontStyle: "italic", marginBottom: 2 }}>{item.word}</div>
+                <div style={{ fontFamily: sansFont, fontSize: 11, color: C.textMuted, lineHeight: 1.5, fontWeight: 300 }}>{item.context}</div>
+              </div>
+            ))}
+          </div>
+          <Label color={C.maroon}>WORDS WE RETIRE</Label>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 5 }}>
+            {brandData.vocabulary.avoid.map((item, i) => (
+              <div key={i} style={{ background: C.greenLight, padding: "12px 16px", borderLeft: `2px solid ${C.maroon}44` }}>
+                <div style={{ fontSize: 17, fontWeight: 400, fontStyle: "italic", color: "#C49A9C", textDecoration: "line-through", textDecorationColor: `${C.maroon}55`, marginBottom: 2 }}>{item.word}</div>
+                <div style={{ fontFamily: sansFont, fontSize: 11, color: C.textMuted, lineHeight: 1.5, fontWeight: 300 }}>{item.reason}</div>
+              </div>
+            ))}
+          </div>
+        </div>)}
+
+        {/* ─── CHANNELS ─── */}
+        {activeTab === "channels" && (<div>
+          <p style={{ fontFamily: sansFont, fontSize: 14, color: C.darkCream, fontWeight: 300, marginBottom: 36, lineHeight: 1.9 }}>
+            The core voice stays consistent — but the expression adapts to each channel's context and audience.
+          </p>
+          <div style={{ display: "flex", gap: 5, marginBottom: 28, flexWrap: "wrap" }}>
+            {brandData.channels.map((ch, i) => (
+              <button key={i} onClick={() => setActiveChannel(i)} style={{
+                fontFamily: sansFont, fontSize: 11, padding: "9px 18px",
+                background: activeChannel === i ? C.bronze : "transparent",
+                color: activeChannel === i ? C.darkGreen : C.darkCream,
+                border: `1px solid ${activeChannel === i ? C.bronze : C.bronze + "44"}`,
+                cursor: "pointer", transition: "all 0.3s", fontWeight: activeChannel === i ? 500 : 300,
+                letterSpacing: 1.5, textTransform: "uppercase",
+              }}>{ch.name}</button>
+            ))}
+          </div>
+          {(() => {
+            const ch = brandData.channels[activeChannel];
+            return (<div key={activeChannel} className="section-enter">
+              <div style={{ background: C.greenLight, border: `1px solid ${C.bronze}33`, padding: "24px 32px", marginBottom: 24 }}>
+                <Label>TONE</Label>
+                <p style={{ fontSize: 20, fontWeight: 300, fontStyle: "italic" }}>{ch.tone}</p>
+              </div>
+              <div style={{ marginBottom: 24 }}>
+                <Label color={C.textMuted}>GUIDELINES</Label>
+                {ch.guidelines.map((g, j) => (
+                  <div key={j} style={{ display: "flex", gap: 12, padding: "10px 0", borderBottom: `1px solid ${C.bronze}12` }}>
+                    <span style={{ color: C.bronze, fontSize: 8, marginTop: 4 }}>◆</span>
+                    <span style={{ fontFamily: sansFont, fontSize: 13, lineHeight: 1.8, color: C.darkCream, fontWeight: 300 }}>{g}</span>
+                  </div>
+                ))}
+              </div>
+              <div>
+                <Label color={C.textMuted}>EXAMPLE COPY</Label>
+                {ch.examples.map((ex, j) => (
+                  <div key={j} style={{ background: C.greenDark, border: `1px solid ${C.bronze}18`, borderLeft: `3px solid ${C.bronze}`, padding: "20px 22px", fontFamily: sansFont, fontSize: 13, lineHeight: 2, color: C.darkCream, whiteSpace: "pre-line", fontWeight: 300, marginBottom: 8 }}>
+                    {ex}
+                  </div>
+                ))}
+              </div>
+            </div>);
+          })()}
+        </div>)}
+
+        {/* ─── AI SECTION ─── */}
+        {activeTab === "ai" && (<div>
+          <div style={{ marginBottom: 40 }}>
+            <div style={{ fontSize: 28, fontWeight: 300, fontStyle: "italic", marginBottom: 16 }}>Using AI Without Sounding Like AI</div>
+            <p style={{ fontFamily: sansFont, fontSize: 14, color: C.darkCream, fontWeight: 300, lineHeight: 1.9 }}>
+              {brandData.aiPrompts.intro}
+            </p>
+          </div>
+
+          {/* Principles */}
+          <Label>KEY PRINCIPLES</Label>
+          <div style={{ marginBottom: 44 }}>
+            {brandData.aiPrompts.principles.map((p, i) => (
+              <div key={i} style={{ display: "flex", gap: 14, padding: "11px 0", borderBottom: `1px solid ${C.bronze}12` }}>
+                <span style={{ fontFamily: sansFont, fontSize: 11, color: C.bronze, fontWeight: 500, minWidth: 20 }}>{String(i + 1).padStart(2, "0")}</span>
+                <span style={{ fontFamily: sansFont, fontSize: 13, lineHeight: 1.8, color: C.darkCream, fontWeight: 300 }}>{p}</span>
+              </div>
+            ))}
+          </div>
+
+          {/* Prompts */}
+          <Label>READY-TO-USE PROMPTS</Label>
+          <p style={{ fontFamily: sansFont, fontSize: 12, color: C.textMuted, fontWeight: 300, marginBottom: 20, lineHeight: 1.7 }}>
+            Copy these prompts directly into ChatGPT, Claude, or any AI tool. Replace the [BRACKETED SECTIONS] with your specific details.
+          </p>
+          {brandData.aiPrompts.prompts.map((item, i) => (
+            <div key={i} style={{ marginBottom: 12, border: `1px solid ${C.bronze}22`, background: C.greenLight }}>
+              <div style={{ padding: "16px 20px", display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: `1px solid ${C.bronze}15` }}>
+                <span style={{ fontFamily: sansFont, fontSize: 12, fontWeight: 500, color: C.cream, letterSpacing: 0.5 }}>{item.title}</span>
+                <button
+                  onClick={() => copyToClipboard(item.prompt, i)}
+                  style={{
+                    fontFamily: sansFont, fontSize: 10, letterSpacing: 1.5, textTransform: "uppercase",
+                    padding: "6px 14px", background: copiedIndex === i ? "#6B9E7E" : "transparent",
+                    color: copiedIndex === i ? C.darkGreen : C.bronze,
+                    border: `1px solid ${copiedIndex === i ? "#6B9E7E" : C.bronze + "66"}`,
+                    cursor: "pointer", transition: "all 0.3s", fontWeight: 400,
+                  }}
+                >
+                  {copiedIndex === i ? "Copied!" : "Copy Prompt"}
+                </button>
+              </div>
+              <div style={{ padding: "16px 20px", fontFamily: "'Courier New', monospace", fontSize: 11.5, lineHeight: 1.8, color: C.darkCream, whiteSpace: "pre-wrap", opacity: 0.85 }}>
+                {item.prompt}
+              </div>
+            </div>
+          ))}
+
+          {/* Anti-patterns */}
+          <div style={{ marginTop: 44 }}>
+            <Label color={C.maroon}>AI OUTPUT RED FLAGS — BEFORE & AFTER</Label>
+            <p style={{ fontFamily: sansFont, fontSize: 12, color: C.textMuted, fontWeight: 300, marginBottom: 20, lineHeight: 1.7 }}>
+              AI tools often produce generic luxury language. Here's how to recognize it and rewrite it in the HC Jewellers voice.
+            </p>
+            {brandData.aiPrompts.antiPatterns.map((ap, i) => (
+              <div key={i} style={{ marginBottom: 10 }}>
+                <div style={{ background: `${C.maroon}15`, border: `1px solid ${C.maroon}26`, borderLeft: `3px solid ${C.maroon}55`, padding: "14px 18px", fontFamily: sansFont, fontSize: 12, lineHeight: 1.7, color: "#C49A9C", fontWeight: 300 }}>
+                  <span style={{ fontSize: 9, letterSpacing: 2, color: C.maroon, display: "block", marginBottom: 4 }}>GENERIC AI OUTPUT</span>
+                  <span style={{ textDecoration: "line-through", textDecorationColor: `${C.maroon}55` }}>{ap.bad}</span>
+                </div>
+                <div style={{ background: "#6B9E7E0D", border: "1px solid #6B9E7E1A", borderLeft: "3px solid #6B9E7E55", padding: "14px 18px", fontFamily: sansFont, fontSize: 12, lineHeight: 1.7, color: "#A8CBAE", fontWeight: 300 }}>
+                  <span style={{ fontSize: 9, letterSpacing: 2, color: "#6B9E7E", display: "block", marginBottom: 4 }}>REWRITTEN IN OUR VOICE</span>
+                  {ap.fixed}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>)}
+
+        {/* ─── GOLDEN RULES ─── */}
+        {activeTab === "rules" && (<div>
+          <p style={{ fontFamily: sansFont, fontSize: 14, color: C.darkCream, fontWeight: 300, marginBottom: 44, lineHeight: 1.9 }}>
+            Before publishing any content, run it through these five questions. If the answer to any is 'no,' revise.
+          </p>
+          {brandData.golden.map((rule, i) => (
+            <div key={i} style={{ display: "flex", gap: 22, alignItems: "flex-start", padding: "22px 0", borderBottom: `1px solid ${C.bronze}15` }}>
+              <div style={{ minWidth: 48, height: 48, display: "flex", alignItems: "center", justifyContent: "center", border: `1px solid ${C.bronze}44`, fontFamily: sansFont, fontSize: 13, color: C.bronze, fontWeight: 500 }}>
+                {String(i + 1).padStart(2, "0")}
+              </div>
+              <p style={{ fontSize: 18, fontWeight: 300, lineHeight: 1.7, fontStyle: "italic", paddingTop: 8 }}>{rule}</p>
+            </div>
+          ))}
+          <div style={{ background: `linear-gradient(135deg, ${C.greenLight} 0%, ${C.darkGreen} 100%)`, border: `1px solid ${C.bronze}33`, padding: "36px 44px", marginTop: 48, textAlign: "center" }}>
+            <div style={{ fontSize: 11, color: C.bronze, marginBottom: 14, letterSpacing: 8 }}>{"◆  ◆  ◆"}</div>
+            <p style={{ fontSize: 21, fontWeight: 300, lineHeight: 1.7, fontStyle: "italic", maxWidth: 560, margin: "0 auto" }}>
+              {"\u201C"}We are not a jewellery store that happens to be a family. We are a family that happens to make the most beautiful jewellery in Vancouver.{"\u201D"}
+            </p>
+            <p style={{ fontFamily: sansFont, fontSize: 9, letterSpacing: 4, color: C.bronze, marginTop: 18 }}>— THE NANDA FAMILY VOICE</p>
+          </div>
+        </div>)}
+      </main>
+
+      {/* FOOTER */}
+      <footer style={{ borderTop: `1px solid ${C.bronze}18`, padding: "18px 36px", display: "flex", justifyContent: "space-between", background: `${C.greenDark}88`, marginTop: 32 }}>
+        <div style={{ fontFamily: sansFont, fontSize: 9, letterSpacing: 3, color: C.textMuted, fontWeight: 300 }}>{"HC JEWELLERS \xB7 FINE INDIAN JEWELLERY \xB7 ESTD 1985"}</div>
+        <div style={{ fontFamily: sansFont, fontSize: 9, letterSpacing: 2, color: C.textMuted, fontWeight: 300 }}>{"hcjewellers.com \xB7 Confidential"}</div>
+      </footer>
+    </div>
+  );
+}
+
+
+    ReactDOM.createRoot(document.getElementById('root')).render(
+      React.createElement(BrandVoiceGuide)
+    );
+  </script>
+</body>
+</html>
